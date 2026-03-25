@@ -70,6 +70,16 @@ describe("Settings", function()
     end)
 
     describe("TOC files", function()
+        local function extractFiles(path)
+            local files = {}
+            for line in io.lines(path) do
+                if not line:match("^##") and not line:match("^%s*$") then
+                    table.insert(files, line:match("^%s*(.-)%s*$"))
+                end
+            end
+            return files
+        end
+
         it("SelfCare_Vanilla.toc exists and declares Classic Era interface", function()
             local f = io.open("SelfCare_Vanilla.toc", "r")
             assert.is_not_nil(f, "SelfCare_Vanilla.toc must exist")
@@ -80,18 +90,74 @@ describe("Settings", function()
         end)
 
         it("SelfCare_Vanilla.toc lists the same source files as SelfCare.toc", function()
-            local function extractFiles(path)
-                local files = {}
-                for line in io.lines(path) do
-                    if not line:match("^##") and not line:match("^%s*$") then
-                        table.insert(files, line:match("^%s*(.-)%s*$"))
-                    end
-                end
-                return files
-            end
             local retail  = extractFiles("SelfCare.toc")
+            assert.is_true(#retail > 0, "SelfCare.toc must have source files")
             local classic = extractFiles("SelfCare_Vanilla.toc")
             assert.same(retail, classic)
+        end)
+
+        it("SelfCare_TBC.toc exists and declares TBC Classic interface", function()
+            local f = io.open("SelfCare_TBC.toc", "r")
+            assert.is_not_nil(f, "SelfCare_TBC.toc must exist")
+            local content = f:read("*a")
+            f:close()
+            assert.truthy(content:find("## Interface: 20505"),
+                "Must declare Interface: 20505 for TBC Classic 2.5.5")
+        end)
+
+        it("SelfCare_TBC.toc lists the same source files as SelfCare.toc", function()
+            local retail = extractFiles("SelfCare.toc")
+            assert.is_true(#retail > 0, "SelfCare.toc must have source files")
+            local tbc = extractFiles("SelfCare_TBC.toc")
+            assert.same(retail, tbc)
+        end)
+
+        it("SelfCare_Wrath.toc exists and declares WotLK Classic interface", function()
+            local f = io.open("SelfCare_Wrath.toc", "r")
+            assert.is_not_nil(f, "SelfCare_Wrath.toc must exist")
+            local content = f:read("*a")
+            f:close()
+            assert.truthy(content:find("## Interface: 30403"),
+                "Must declare Interface: 30403 for WotLK Classic 3.4.3")
+        end)
+
+        it("SelfCare_Wrath.toc lists the same source files as SelfCare.toc", function()
+            local retail = extractFiles("SelfCare.toc")
+            assert.is_true(#retail > 0, "SelfCare.toc must have source files")
+            local wrath = extractFiles("SelfCare_Wrath.toc")
+            assert.same(retail, wrath)
+        end)
+
+        it("SelfCare_Cata.toc exists and declares Cataclysm Classic interface", function()
+            local f = io.open("SelfCare_Cata.toc", "r")
+            assert.is_not_nil(f, "SelfCare_Cata.toc must exist")
+            local content = f:read("*a")
+            f:close()
+            assert.truthy(content:find("## Interface: 40402"),
+                "Must declare Interface: 40402 for Cataclysm Classic 4.4.2")
+        end)
+
+        it("SelfCare_Cata.toc lists the same source files as SelfCare.toc", function()
+            local retail = extractFiles("SelfCare.toc")
+            assert.is_true(#retail > 0, "SelfCare.toc must have source files")
+            local cata = extractFiles("SelfCare_Cata.toc")
+            assert.same(retail, cata)
+        end)
+
+        it("SelfCare_Mists.toc exists and declares MoP Classic interface", function()
+            local f = io.open("SelfCare_Mists.toc", "r")
+            assert.is_not_nil(f, "SelfCare_Mists.toc must exist")
+            local content = f:read("*a")
+            f:close()
+            assert.truthy(content:find("## Interface: 50503"),
+                "Must declare Interface: 50503 for MoP Classic 5.5.3")
+        end)
+
+        it("SelfCare_Mists.toc lists the same source files as SelfCare.toc", function()
+            local retail = extractFiles("SelfCare.toc")
+            assert.is_true(#retail > 0, "SelfCare.toc must have source files")
+            local mists = extractFiles("SelfCare_Mists.toc")
+            assert.same(retail, mists)
         end)
     end)
 end)
